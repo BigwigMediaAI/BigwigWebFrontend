@@ -109,9 +109,7 @@ export default function Hero() {
     const particles = particleRefs.current.filter(
       (particle): particle is HTMLSpanElement => Boolean(particle),
     );
-    const splitTargets = Array.from(
-      scene.querySelectorAll<HTMLElement>(".collision-splittable"),
-    );
+    const splitTargets = [leftBase, rightBase];
     let split: SplitType | undefined;
     let timeline: gsap.core.Timeline | undefined;
     let refreshFrame = 0;
@@ -135,17 +133,17 @@ export default function Hero() {
       const allMasses = [leftMass, rightMass];
       const allTravels = [leftTravel, rightTravel];
 
-      CustomEase.create("collision-drive", "0.68, 0, 0.86, 0.3");
+      CustomEase.create("collision-drive", "0.48, 0.02, 0.72, 0.58");
 
       timeline = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: scene,
           start: "top top",
-          end: () => `+=${Math.max(window.innerHeight * 2.35, 1680)}`,
+          end: () => `+=${Math.max(window.innerHeight * 2.8, 1960)}`,
           pin: true,
           pinSpacing: true,
-          scrub: true,
+          scrub: 0.5,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -156,7 +154,7 @@ export default function Hero() {
         .set(allMasses, {
           force3D: true,
           transformPerspective: 1200,
-          willChange: "transform, filter",
+          willChange: "transform",
         }, 0)
         .set(leftTravel, { x: () => -collisionDistance(leftTravel) }, 0)
         .set(rightTravel, { x: () => collisionDistance(rightTravel) }, 0)
@@ -191,139 +189,141 @@ export default function Hero() {
         .set(content, { autoAlpha: 0, y: 18 }, 0)
         .to(leftTravel, {
           x: 0,
-          duration: 1.72,
+          duration: 1.88,
           ease: "collision-drive",
         }, 0)
         .to(rightTravel, {
           x: 0,
-          duration: 1.72,
+          duration: 1.88,
           ease: "collision-drive",
         }, 0)
         .to(allMasses, {
           rotationY: 0,
           rotation: 0,
           skewY: 0,
-          duration: 1.72,
+          duration: 1.88,
           ease: "collision-drive",
         }, 0)
         .to(intro, {
           autoAlpha: 0,
-          y: -28,
-          scale: 0.975,
-          duration: 0.46,
+          y: -22,
+          scale: 0.985,
+          duration: 0.52,
           ease: "power3.inOut",
-        }, 0.2)
-        .addLabel("impact", 1.72)
-        .to(leftTravel, { x: 14, duration: 0.06 }, "impact")
-        .to(rightTravel, { x: -14, duration: 0.06 }, "impact")
+        }, 0.18)
+        .addLabel("impact", 1.88)
+        .to(leftTravel, { x: 12, duration: 0.105, ease: "power2.in" }, "impact")
+        .to(rightTravel, { x: -12, duration: 0.105, ease: "power2.in" }, "impact")
         .to(allMasses, {
-          scaleX: 0.82,
-          scaleY: 1.12,
-          filter: "blur(5px)",
-          duration: 0.06,
+          scaleX: 0.86,
+          scaleY: 1.09,
+          filter: "blur(3px)",
+          duration: 0.105,
+          ease: "power2.in",
         }, "impact")
         .to(leftChars, {
           x: (index) => [-3, 2, -2, 3, -1][index % 5],
           y: (index) => [1, -2, 2, -1, 1][index % 5],
           rotation: (index) => [-1.5, 1.2, -0.8, 1.4, -0.6][index % 5],
-          duration: 0.06,
+          duration: 0.105,
           ease: "power2.out",
         }, "impact")
         .to(rightChars, {
           x: (index) => [3, -2, 2, -3, 1][index % 5],
           y: (index) => [-1, 2, -2, 1, -1][index % 5],
           rotation: (index) => [1.5, -1.2, 0.8, -1.4, 0.6][index % 5],
-          duration: 0.06,
+          duration: 0.105,
           ease: "power2.out",
         }, "impact")
         .to(flash, {
           autoAlpha: 1,
           scaleX: 1,
           scaleY: 1,
-          duration: 0.018,
+          duration: 0.035,
+          ease: "sine.out",
         }, "impact")
         .to(flash, {
           autoAlpha: 0,
-          scaleX: 1.6,
-          scaleY: 2.1,
-          duration: 0.16,
+          scaleX: 1.45,
+          scaleY: 1.8,
+          duration: 0.22,
           ease: "power2.out",
-        }, "impact+=0.018")
+        }, "impact+=0.035")
         .set(shockwave, { autoAlpha: 0.78, scale: 0.16 }, "impact")
         .to(shockwave, {
           autoAlpha: 0,
-          scale: 2.2,
-          duration: 0.38,
+          scale: 2,
+          duration: 0.46,
           ease: "power2.out",
         }, "impact")
-        .to(camera, { x: -5, y: 3, rotation: -0.16, duration: 0.024 }, "impact")
-        .to(camera, { x: 6, y: -3, rotation: 0.18, duration: 0.03 }, "impact+=0.024")
-        .to(camera, { x: -3, y: 2, rotation: -0.08, duration: 0.034 }, "impact+=0.054")
-        .to(camera, { x: 0, y: 0, rotation: 0, duration: 0.08, ease: "power2.out" }, "impact+=0.088")
-        .set([leftSliceStack, rightSliceStack], { autoAlpha: 1 }, "impact+=0.018")
-        .to([leftBase, rightBase], { autoAlpha: 0, duration: 0.012 }, "impact+=0.018")
+        .to(camera, { x: -3, y: 2, rotation: -0.1, duration: 0.055, ease: "sine.out" }, "impact")
+        .to(camera, { x: 4, y: -2, rotation: 0.12, duration: 0.065, ease: "sine.inOut" }, "impact+=0.055")
+        .to(camera, { x: -2, y: 1, rotation: -0.05, duration: 0.075, ease: "sine.inOut" }, "impact+=0.12")
+        .to(camera, { x: 0, y: 0, rotation: 0, duration: 0.13, ease: "power2.out" }, "impact+=0.195")
+        .to([leftSliceStack, rightSliceStack], { autoAlpha: 1, duration: 0.055, ease: "sine.out" }, "impact+=0.018")
+        .to([leftBase, rightBase], { autoAlpha: 0, duration: 0.055, ease: "sine.in" }, "impact+=0.018")
         .to(leftSlices, {
           x: (index) => SLICES[index].x,
           y: (index) => SLICES[index].y,
           rotation: (index) => SLICES[index].rotation,
-          duration: 0.105,
+          duration: 0.16,
           ease: "power2.out",
-        }, "impact+=0.05")
+        }, "impact+=0.07")
         .to(rightSlices, {
           x: (index) => -SLICES[index].x,
           y: (index) => SLICES[index].y,
           rotation: (index) => -SLICES[index].rotation,
-          duration: 0.105,
-          ease: "power2.out",
-        }, "impact+=0.05")
-        .to(leftTravel, { x: -9, duration: 0.16, ease: "power3.out" }, "impact+=0.06")
-        .to(rightTravel, { x: 9, duration: 0.16, ease: "power3.out" }, "impact+=0.06")
-        .to(allMasses, {
-          scaleX: 1.035,
-          scaleY: 0.978,
-          filter: "blur(0.7px)",
           duration: 0.16,
+          ease: "power2.out",
+        }, "impact+=0.07")
+        .to(leftTravel, { x: -8, duration: 0.2, ease: "power3.out" }, "impact+=0.105")
+        .to(rightTravel, { x: 8, duration: 0.2, ease: "power3.out" }, "impact+=0.105")
+        .to(allMasses, {
+          scaleX: 1.025,
+          scaleY: 0.985,
+          filter: "blur(0.45px)",
+          duration: 0.2,
           ease: "power3.out",
-        }, "impact+=0.06")
+        }, "impact+=0.105")
         .to(allSlices, {
           x: 0,
           y: 0,
           rotation: 0,
-          duration: 0.23,
-          ease: "expo.out",
-        }, "impact+=0.15")
+          duration: 0.3,
+          ease: "power3.out",
+        }, "impact+=0.18")
         .to(allChars, {
           x: 0,
           y: 0,
           rotation: 0,
-          duration: 0.2,
-          ease: "expo.out",
-        }, "impact+=0.14")
-        .to(leftTravel, { x: 2, duration: 0.14, ease: "back.out(2.2)" }, "impact+=0.22")
-        .to(rightTravel, { x: -2, duration: 0.14, ease: "back.out(2.2)" }, "impact+=0.22")
+          duration: 0.26,
+          ease: "power3.out",
+        }, "impact+=0.17")
+        .to(leftTravel, { x: 2, duration: 0.18, ease: "back.out(1.35)" }, "impact+=0.3")
+        .to(rightTravel, { x: -2, duration: 0.18, ease: "back.out(1.35)" }, "impact+=0.3")
         .to(allMasses, {
-          scaleX: 0.99,
-          scaleY: 1.01,
+          scaleX: 0.994,
+          scaleY: 1.006,
           filter: "blur(0px)",
-          duration: 0.12,
+          duration: 0.16,
           ease: "power2.out",
-        }, "impact+=0.22")
-        .to(leftTravel, { x: 0, duration: 0.14, ease: "sine.out" }, "impact+=0.36")
-        .to(rightTravel, { x: 0, duration: 0.14, ease: "sine.out" }, "impact+=0.36")
+        }, "impact+=0.3")
+        .to(leftTravel, { x: 0, duration: 0.18, ease: "sine.out" }, "impact+=0.48")
+        .to(rightTravel, { x: 0, duration: 0.18, ease: "sine.out" }, "impact+=0.48")
         .to(allMasses, {
           scaleX: 1,
           scaleY: 1,
-          duration: 0.19,
-          ease: "elastic.out(1, 0.5)",
-        }, "impact+=0.34")
-        .set([leftBase, rightBase], { autoAlpha: 1 }, "impact+=0.42")
-        .set([leftSliceStack, rightSliceStack], { autoAlpha: 0 }, "impact+=0.42")
+          duration: 0.24,
+          ease: "elastic.out(1, 0.72)",
+        }, "impact+=0.46")
+        .to([leftBase, rightBase], { autoAlpha: 1, duration: 0.075, ease: "sine.out" }, "impact+=0.52")
+        .to([leftSliceStack, rightSliceStack], { autoAlpha: 0, duration: 0.075, ease: "sine.in" }, "impact+=0.52")
         .to(content, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.3,
+          duration: 0.38,
           ease: "power3.out",
-        }, "impact+=0.52");
+        }, "impact+=0.68");
 
       PARTICLES.forEach((particle, index) => {
         const particleElement = particles[index];
@@ -333,17 +333,18 @@ export default function Hero() {
           ?.to(particleElement, {
             autoAlpha: 1,
             scale: 1,
-            duration: 0.012,
-          }, "impact+=0.018")
+            duration: 0.03,
+            ease: "sine.out",
+          }, "impact+=0.022")
           .to(particleElement, {
             x: particle.x,
             y: particle.y,
             rotation: particle.rotation,
             scale: 0.1,
             autoAlpha: 0,
-            duration: 0.32,
+            duration: 0.4,
             ease: "power3.out",
-          }, "impact+=0.028");
+          }, "impact+=0.04");
       });
     }, scene);
 
@@ -383,17 +384,17 @@ export default function Hero() {
         Let&apos;s Build with BigWig Digital
       </h1>
 
-      <div ref={cameraRef} className="collision-hero__camera" aria-hidden="true">
-        <div className="collision-hero__grid" />
-        <div className="collision-hero__halo collision-hero__halo--blue" />
-        <div className="collision-hero__halo collision-hero__halo--red" />
-        <div className="collision-hero__grain" />
+      <div className="collision-hero__grid" aria-hidden="true" />
+      <div className="collision-hero__halo collision-hero__halo--blue" aria-hidden="true" />
+      <div className="collision-hero__halo collision-hero__halo--red" aria-hidden="true" />
+      <div className="collision-hero__grain" aria-hidden="true" />
 
+      <div ref={cameraRef} className="collision-hero__camera" aria-hidden="true">
         <div className="collision-word collision-word--left">
           <div className="collision-word__anchor">
             <div ref={leftTravelRef} className="collision-word__travel">
               <div ref={leftMassRef} className="collision-word__mass">
-                <span ref={leftBaseRef} className="collision-word__base collision-splittable">
+                <span ref={leftBaseRef} className="collision-word__base">
                   Let&apos;s
                 </span>
                 <span ref={leftSliceStackRef} className="collision-word__slices">
@@ -409,7 +410,7 @@ export default function Hero() {
                         "--slice-bottom": `${slice.bottom}%`,
                       } as SliceStyle}
                     >
-                      <span className="collision-word__slice-text collision-splittable">
+                      <span className="collision-word__slice-text">
                         Let&apos;s
                       </span>
                     </span>
@@ -424,7 +425,7 @@ export default function Hero() {
           <div className="collision-word__anchor">
             <div ref={rightTravelRef} className="collision-word__travel">
               <div ref={rightMassRef} className="collision-word__mass">
-                <span ref={rightBaseRef} className="collision-word__base collision-splittable">
+                <span ref={rightBaseRef} className="collision-word__base">
                   Build
                 </span>
                 <span ref={rightSliceStackRef} className="collision-word__slices">
@@ -440,7 +441,7 @@ export default function Hero() {
                         "--slice-bottom": `${slice.bottom}%`,
                       } as SliceStyle}
                     >
-                      <span className="collision-word__slice-text collision-splittable">
+                      <span className="collision-word__slice-text">
                         Build
                       </span>
                     </span>

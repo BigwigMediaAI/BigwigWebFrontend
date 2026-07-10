@@ -755,7 +755,7 @@ body { background: var(--ink); color: #fff; overflow-x: hidden; }
 }
 
 .collision-hero__grain {
-  z-index: 7;
+  z-index: 3;
   opacity: 0.16;
   mix-blend-mode: soft-light;
   background-image: repeating-radial-gradient(circle at 17% 31%, rgba(255, 255, 255, 0.82) 0 0.55px, transparent 0.7px 3px);
@@ -854,7 +854,6 @@ body { background: var(--ink); color: #fff; overflow-x: hidden; }
 
 .collision-char {
   display: inline-block;
-  will-change: transform;
 }
 
 .collision-impact-flash {
