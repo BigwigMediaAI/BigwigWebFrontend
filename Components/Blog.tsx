@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "./Experience";
 
 const blogs = [
   {
@@ -30,7 +31,7 @@ const blogs = [
 
 export default function BlogSection() {
   return (
-    <section className="relative bg-black py-28 overflow-hidden">
+    <section className="journal-scene relative bg-black py-28 overflow-hidden">
       {/* GRID BACKGROUND */}
       <div
         className="absolute inset-0 opacity-30"
@@ -44,27 +45,28 @@ export default function BlogSection() {
       {/* CONTENT */}
       <div className="relative z-10 w-11/12 md:w-5/6 max-w-7xl mx-auto text-center">
         {/* TAG */}
-        <span className="inline-block mb-4 px-4 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm">
+        <Reveal className="inline-block mb-4 px-4 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm">
           Blog
-        </span>
+        </Reveal>
 
         {/* HEADING */}
-        <h2 className="text-white text-4xl md:text-5xl font-light">
+        <Reveal delay={90}><h2 className="text-white text-4xl md:text-5xl font-light">
           Future SEO Trends
-        </h2>
-        <h3 className="mt-2 text-[#ff9f4a] italic font-serif text-4xl md:text-5xl">
+        </h2></Reveal>
+        <Reveal delay={150}><h3 className="mt-2 text-[#ff9f4a] italic font-serif text-4xl md:text-5xl">
           You Should Follow
-        </h3>
+        </h3></Reveal>
 
         {/* BLOG CARDS */}
         <div className="mt-16 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {blogs.map((blog, i) => (
+            <Reveal key={blog.title} delay={i * 100}>
             <Link
               href={blog.href}
               className="group relative rounded-2xl bg-white/5 border border-white/10 backdrop-blur-lg overflow-hidden text-left transition hover:-translate-y-1 hover:shadow-2xl"
             >
               {/* IMAGE */}
-              <div className="relative h-56 overflow-hidden rounded-xl">
+              <div className="journal-image relative h-56 overflow-hidden rounded-xl">
                 <Image
                   src={blog.image}
                   alt={blog.title}
@@ -97,18 +99,19 @@ export default function BlogSection() {
                 </h4>
               </div>
             </Link>
+            </Reveal>
           ))}
         </div>
 
         {/* CTA */}
-        <div className="mt-16">
+        <Reveal delay={120} className="mt-16">
           <Link href="/blog">
             <button className="cta-wrap">
               <span className="cta-border"></span>
               <span className="cta-inner">Explore More Blogs</span>
             </button>
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

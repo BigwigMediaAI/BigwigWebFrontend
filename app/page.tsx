@@ -1,7 +1,7 @@
 // import AboutUs from "../../components/About";
 // import Blogs from "../../components/Blog";
 // import CaseCard from "../../components/CaseCard";
-import Client from "../Components/tickle";
+// import Client from "../Components/tickle";
 // import FlipCard from "../../components/FlipCard";
 import Hero from "../Components/Hero";
 // import HowWeWork from "../../components/HowWeWork";
@@ -19,12 +19,14 @@ import About from "@/Components/About";
 import Features from "@/Components/Features";
 import Services from "@/Components/Services";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { SiteExperience } from "@/Components/Experience";
 // import ServicesPage from "../../components/Services";
 // import RainbowSteps from "../../components/RainbowSteps";
 
 export default function Home() {
   return (
     <div>
+      <SiteExperience />
       <link rel="canonical" href="https://www.bigwigmediadigital.com/" />
       <title>
         BigWig Digital | Result-Driven Digital Marketing Agency in India

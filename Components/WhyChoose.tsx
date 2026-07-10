@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import { Play, BarChart2, TrendingUp } from "lucide-react";
-import ButtonFill from "./ButtonFill";
 import { useState } from "react";
 import PopupForm from "./Popup";
+import { Reveal } from "./Experience";
 
 export default function WhyChooseUs() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   return (
-    <section className=" relative bg-black overflow-hidden py-16 md:py-28 ">
+    <section className="commitment-scene relative bg-black overflow-hidden py-20 md:py-32 ">
       {/* BACKGROUND STARS */}
       <div className=" absolute inset-0 pointer-events-none">
         {Array.from({ length: 40 }).map((_, i) => (
@@ -18,8 +18,8 @@ export default function WhyChooseUs() {
             key={i}
             className="absolute w-[1px] h-[1px] bg-white opacity-40"
             style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
+              top: `${(i * 41) % 97}%`,
+              left: `${(i * 67) % 99}%`,
             }}
           />
         ))}
@@ -27,7 +27,7 @@ export default function WhyChooseUs() {
 
       <div className="relative z-10 w-11/12 md:w-5/6 max-w-7xl mx-auto px-2 grid lg:grid-cols-2 gap-20 items-center">
         {/* LEFT CONTENT */}
-        <div>
+        <Reveal>
           <span className="inline-block mb-4 px-4 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm">
             Why Choose Us
           </span>
@@ -51,10 +51,10 @@ export default function WhyChooseUs() {
               <span className="cta-inner">Get Started Today</span>
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {/* RIGHT ORBITAL SYSTEM */}
-        <div className="relative lg:flex justify-center items-center hidden ">
+        <Reveal delay={140} className="relative lg:flex justify-center items-center hidden commitment-orbit">
           {/* ORBIT RING */}
           <div className="absolute w-[420px] h-[420px] rounded-full border border-blue-500/30 animate-spin-slow" />
 
@@ -99,7 +99,7 @@ export default function WhyChooseUs() {
             <h4 className="text-white text-3xl font-semibold">87%</h4>
             <p className="text-gray-400 text-sm">Increase</p>
           </div>
-        </div>
+        </Reveal>
       </div>
       <PopupForm isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
     </section>

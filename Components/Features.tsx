@@ -8,6 +8,7 @@ import {
   Globe,
   LineChart,
 } from "lucide-react";
+import { Reveal } from "./Experience";
 
 const services = [
   {
@@ -44,7 +45,7 @@ const services = [
 
 export default function Features() {
   return (
-    <section className="relative bg-black py-20 overflow-hidden">
+    <section className="features-scene relative bg-black py-24 overflow-hidden">
       {/* BACKGROUND GRID */}
       <div
         className="absolute inset-0 opacity-30"
@@ -57,7 +58,7 @@ export default function Features() {
 
       <div className="relative z-10 w-11/12 md:w-5/6 max-w-7xl mx-auto">
         {/* SECTION HEADER */}
-        <div className="text-start mb-10">
+        <Reveal className="text-start mb-12">
           <span className="inline-block mb-4 px-4 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm">
             Features
           </span>
@@ -69,16 +70,17 @@ export default function Features() {
           <h3 className="mt-3 text-[var(--secondary-color)] italic font-serif text-4xl md:text-5xl">
             For Lasting Impact
           </h3>
-        </div>
+        </Reveal>
 
         {/* SERVICES GRID */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {services.map((service, i) => {
             const Icon = service.icon;
             return (
+              <Reveal key={i} delay={i * 70} className="feature-reveal">
               <div
                 key={i}
-                className="relative bg-white/5 border border-white/10 rounded-2xl p-10 text-center backdrop-blur
+                className="feature-card relative bg-white/5 border border-white/10 rounded-2xl p-10 text-center backdrop-blur
                            transition-all duration-300 hover:-translate-y-2 hover:border-white/20"
               >
                 {/* ICON */}
@@ -98,6 +100,7 @@ export default function Features() {
                   {service.desc}
                 </p>
               </div>
+              </Reveal>
             );
           })}
         </div>

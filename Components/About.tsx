@@ -5,6 +5,7 @@ import about from "../Assets/about.webp";
 import { Users, TrendingUp, BarChart3, Star } from "lucide-react";
 import { useState } from "react";
 import PopupForm from "./Popup";
+import { Reveal } from "./Experience";
 
 const stats = [
   {
@@ -33,12 +34,12 @@ export default function About() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   return (
     <>
-      <section className="relative bg-black overflow-hidden py-20">
+      <section className="about-scene relative bg-black overflow-hidden py-24">
         {/* subtle background glow */}
 
         <div className="relative z-10 w-11/12 md:w-5/6 mx-auto grid lg:grid-cols-2 gap-20 items-center">
           {/* LEFT CONTENT */}
-          <div>
+          <Reveal>
             <span className="inline-block mb-5 px-4 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm">
               About
             </span>
@@ -54,7 +55,7 @@ export default function About() {
             <p className="mt-6 text-gray-400 max-w-xl leading-relaxed">
               At OptiRank, we drive organic growth with data-driven SEO
               strategies that boost rankings, attract the right audience, and
-              convert visitors into customers. Whether you're a startup or a
+              convert visitors into customers. Whether you&apos;re a startup or a
               leading brand,
             </p>
 
@@ -64,10 +65,10 @@ export default function About() {
                 <span className="cta-inner">Get Started Today</span>
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* RIGHT IMAGE ONLY */}
-          <div className="relative flex justify-center lg:justify-end">
+          <Reveal delay={180} className="about-image relative flex justify-center lg:justify-end">
             <Image
               src={about} // 🔁 replace with your exact image
               alt="Powered by Results"
@@ -76,17 +77,17 @@ export default function About() {
               className="w-full max-w-lg object-contain drop-shadow-[0_0_40px_rgba(255,180,80,0.25)]"
               priority
             />
-          </div>
+          </Reveal>
         </div>
 
-        <div className="w-11/12 md:w-5/6 mx-auto pt-10">
+        <Reveal className="w-11/12 md:w-5/6 mx-auto pt-10" delay={100}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, i) => {
               const Icon = stat.icon;
               return (
                 <div
                   key={i}
-                  className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 text-center hover:border-white/20 transition"
+                  className="metric-card bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 text-center hover:border-white/20 transition"
                 >
                   <Icon className="mx-auto mb-4 w-8 h-8 text-[var(--primary-color)]" />
                   <h3 className="text-[var(--secondary-color)] text-3xl font-semibold">
@@ -97,7 +98,7 @@ export default function About() {
               );
             })}
           </div>
-        </div>
+        </Reveal>
       </section>
       <PopupForm isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
     </>

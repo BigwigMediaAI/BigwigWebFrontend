@@ -3,10 +3,11 @@
 import Image from "next/image";
 import seoIcon from "../Assets/rocket.svg"; // ← use your actual logo/icon
 import Link from "next/link";
+import { Reveal } from "./Experience";
 
 export default function Hero() {
   return (
-    <section className="relative h-[70vh] lg:min-h-screen overflow-hidden bg-black flex items-center justify-center">
+    <section className="hero-scene relative h-[70vh] lg:min-h-screen overflow-hidden bg-black flex items-center justify-center">
       {/* GRID BACKGROUND */}
       <div
         className="absolute inset-0 opacity-30"
@@ -38,26 +39,27 @@ export default function Hero() {
 
       {/* MICRO SPARKLES */}
       <div className="absolute inset-0 pointer-events-none">
-        {Array.from({ length: 35 }).map((_, i) => (
+        {MICRO_DOTS.map((dot, i) => (
           <span
             key={`micro-${i}`}
             className="absolute rounded-full bg-white animate-twinkle-soft"
             style={{
               width: "1px",
               height: "1px",
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
+              top: dot.top,
+              left: dot.left,
               opacity: 0.25,
-              animationDelay: `${Math.random() * 6}s`,
+              animationDelay: dot.delay,
             }}
           />
         ))}
       </div>
 
       {/* CONTENT */}
+      <div className="hero-orb" />
       <div className="relative z-10 max-w-4xl px-4 text-center mt-32">
         {/* SEO EXPERT TAG */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm backdrop-blur">
+        <Reveal className="hero-kicker inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm backdrop-blur">
           <Image
             src={seoIcon}
             alt="SEO Experts"
@@ -66,32 +68,32 @@ export default function Hero() {
             className="opacity-90"
           />
           <span>SEO Experts</span>
-        </div>
+        </Reveal>
 
         {/* HEADINGS */}
-        <h1 className="text-[var(--primary-color)] italic font-light leading-tight text-[36px] sm:text-[48px] md:text-[64px]">
+        <Reveal delay={100}><h1 className="hero-title text-[var(--primary-color)] italic font-light leading-tight text-[36px] sm:text-[48px] md:text-[64px]">
           YOUR BUSINESS
-        </h1>
+        </h1></Reveal>
 
-        <h2 className="mt-2 text-[var(--secondary-color)] italic font-serif font-semibold text-[38px] sm:text-[50px] md:text-[64px]">
+        <Reveal delay={220}><h2 className="hero-title mt-2 text-[var(--secondary-color)] italic font-serif font-semibold text-[38px] sm:text-[50px] md:text-[64px]">
           ONE Solution
-        </h2>
+        </h2></Reveal>
 
         {/* DESCRIPTION */}
-        <p className="mt-6 text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">
+        <Reveal delay={340}><p className="mt-6 text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">
           Boost your brand’s online presence with expert SEO solutions,
           attracting the right audience effortlessly.
-        </p>
+        </p></Reveal>
 
         {/* CTA */}
-        <div className="mt-10">
+        <Reveal delay={440} className="mt-10">
           <Link href="/contact">
             <button className="cta-wrap">
               <span className="cta-border"></span>
               <span className="cta-inner">Contact Us</span>
             </button>
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -99,10 +101,5 @@ export default function Hero() {
 
 /* ---------------- DOT DATA (STATIC, NO JITTER) ---------------- */
 
-const DOTS = Array.from({ length: 45 }, (_, i) => ({
-  top: `${Math.random() * 100}%`,
-  left: `${Math.random() * 100}%`,
-  size: Math.random() > 0.7 ? "2px" : "1px",
-  delay: `${Math.random() * 4}s`,
-  duration: `${3 + Math.random() * 4}s`,
-}));
+const DOTS = Array.from({ length: 45 }, (_, i) => ({ top: `${(i * 37) % 97}%`, left: `${(i * 61) % 99}%`, size: i % 4 === 0 ? "2px" : "1px", delay: `${(i % 7) * 0.5}s`, duration: `${3 + (i % 4)}s` }));
+const MICRO_DOTS = Array.from({ length: 35 }, (_, i) => ({ top: `${(i * 29) % 99}%`, left: `${(i * 47) % 97}%`, delay: `${(i % 6)}s` }));
